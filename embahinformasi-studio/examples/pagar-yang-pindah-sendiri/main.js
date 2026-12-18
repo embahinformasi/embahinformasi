@@ -11,7 +11,7 @@ import * as A from './art.js';
 import { PAL, skyPage, groundPage } from './pages.js';
 import { buildSets, updatePops, RISE, FOLD, HOUSE_X, DOOR_X } from './sets.js';
 import { DUR, TURNS, SPREADS, PM, KIND } from './story.js';
-import { ACTS } from './story2.js';
+import { ACTS, SUBS } from './story2.js';
 import * as HUD from './hud.js';
 import * as V3 from './village3d.js';
 
@@ -86,6 +86,12 @@ const MOOD = [
   { sun: '#ffd9a0', si: 1.8, hemi: .42, env: .24 },   // lampu
 ].map(m => ({ ...m, col: new THREE.Color(m.sun) }));
 
+// ---------- lip-sync: a character's mouth moves while one of their own lines (SUBS, who != N) plays ----------
+const SPEAKER = { anik: 'E', nenek: 'I', igit: 'G', dudut: 'D' };      // CAST key -> who letter in SUBS (narrator N has no face on screen)
+const TALKS = SUBS.filter(c => c[3] !== 'N');
+let NOW = 0;                                                            // current render time, set in window.render
+const talking = (id, t) => { const w = SPEAKER[id]; return !!w && TALKS.some(([a, b, , who]) => who === w && t >= a - .05 && t <= b + .1); };
+
 // ---------- people ----------
 const HT = { anik: .056, nenek: .066, bapak: .064, ibu: .062, pria: .068, gemuk: .062, pakrt: .066, inah: .063, mimi: .064, dudut: .041, igit: .055, icin: .067, anakL: .05, anakP: .05, balita: .034 };
 function makePerson(id) {
@@ -102,6 +108,7 @@ function makePerson(id) {
   return {
     id, root, pivot, body, shadow, h,
     pose(p) {
+      if (talking(id, NOW)) p = { ...p, mouth: 'speak', talk: NOW * 12 };   // open and close the mouth (talk = time * 12)
       const k = JSON.stringify(p, (kk, v) => typeof v === 'number' ? Math.round(v * 24) / 24 : v);
       if (k === key) return; key = k;
       A.drawPerson(c.getContext('2d'), spec, p); tex.needsUpdate = true;
@@ -457,7 +464,7 @@ const hang = (g, t, t0, yTop, swingA = .25, k = 6, t1 = 1e9) => {
 };
 const exc = (e, t, t0, x, y, z, life = 1.6) => { const u = t - t0, on = u > 0 && u < life; e.visible = on; if (on) { e.position.set(x, y, z); e.scale.setScalar(back(seg(t, t0, t0 + .22), 2.4) * (1 - seg(t, t0 + life - .3, t0 + life))); e.rotation.z = Math.sin(u * 20) * .1 * (1 - seg(u, 0, .8)); } };
 window.render = function (tn) {
-  const t = tn;
+  const t = tn; NOW = t;
   book.setOpen(lerp(1.0, Math.PI / 2, eio(seg(t, 0, 1.3))));
   let spread = 0; for (let i = 0; i < TURNS.length; i++) if (t >= TURNS[i][0] + .3) spread = i + 1;
   let turning = -1; for (let i = 0; i < TURNS.length; i++) if (t >= TURNS[i][0] + .3 && t < TURNS[i][1] - .15) turning = i;
