@@ -1,0 +1,376 @@
+{
+ "dur": 128.6,
+ "clauses": [
+  {
+   "id": "n1",
+   "who": "N",
+   "text": "Malam demi malam, ada kejadian aneh di rumah Ibu Anti.",
+   "t0": 0.02,
+   "t1": 3.96
+  },
+  {
+   "id": "n2a",
+   "who": "N",
+   "text": "Setiap pagi,",
+   "t0": 4.64,
+   "t1": 5.52
+  },
+  {
+   "id": "n2b",
+   "who": "N",
+   "text": "pagar rumahnya selalu berpindah tempat!",
+   "t0": 5.8,
+   "t1": 8.04
+  },
+  {
+   "id": "n3a",
+   "who": "N",
+   "text": "Hari pertama,",
+   "t0": 8.34,
+   "t1": 9.21
+  },
+  {
+   "id": "n3b",
+   "who": "N",
+   "text": "pagarnya bergeser sedikit.",
+   "t0": 9.57,
+   "t1": 11.2
+  },
+  {
+   "id": "n4a",
+   "who": "N",
+   "text": "Hari kedua,",
+   "t0": 11.81,
+   "t1": 12.58
+  },
+  {
+   "id": "n4b",
+   "who": "N",
+   "text": "pindah sampai depan pohon.",
+   "t0": 12.81,
+   "t1": 14.44
+  },
+  {
+   "id": "n5",
+   "who": "N",
+   "text": "Dan hari ketiga...",
+   "t0": 14.99,
+   "t1": 16.11
+  },
+  {
+   "id": "n6",
+   "who": "N",
+   "text": "Pagar itu malah menutupi jalan masuk rumah!",
+   "t0": 16.65,
+   "t1": 19.39
+  },
+  {
+   "id": "ia1",
+   "who": "I",
+   "text": "Embul!",
+   "t0": 20.08,
+   "t1": 20.6
+  },
+  {
+   "id": "ia2",
+   "who": "I",
+   "text": "Ini pagar rumah Ibu pindah lagi!",
+   "t0": 21.0,
+   "t1": 22.72
+  },
+  {
+   "id": "ia3",
+   "who": "I",
+   "text": "Siapa sih yang mindahin terus?!",
+   "t0": 23.04,
+   "t1": 24.57
+  },
+  {
+   "id": "n7a",
+   "who": "N",
+   "text": "Embul yang penasaran",
+   "t0": 25.25,
+   "t1": 26.47
+  },
+  {
+   "id": "n7b",
+   "who": "N",
+   "text": "akhirnya mengajak Igit dan Dudut menyelidiki kejadian tersebut.",
+   "t0": 26.72,
+   "t1": 30.23
+  },
+  {
+   "id": "ea1",
+   "who": "E",
+   "text": "Tenang, Bu!",
+   "t0": 30.79,
+   "t1": 31.41
+  },
+  {
+   "id": "ea2",
+   "who": "E",
+   "text": "Kali ini Embul pasti menemukan pelakunya!",
+   "t0": 31.74,
+   "t1": 34.09
+  },
+  {
+   "id": "g1",
+   "who": "G",
+   "text": "Bul,",
+   "t0": 34.34,
+   "t1": 34.8
+  },
+  {
+   "id": "g2",
+   "who": "G",
+   "text": "jangan-jangan ini ulah pencuri pagar!",
+   "t0": 35.11,
+   "t1": 37.68
+  },
+  {
+   "id": "da1",
+   "who": "D",
+   "text": "Kalau hantunya mau pagar,",
+   "t0": 37.93,
+   "t1": 39.52
+  },
+  {
+   "id": "da2",
+   "who": "D",
+   "text": "kasih saja pagar yang rusak!",
+   "t0": 39.85,
+   "t1": 41.52
+  },
+  {
+   "id": "n8",
+   "who": "N",
+   "text": "Mereka sepakat berjaga malam untuk menangkap pelakunya.",
+   "t0": 42.07,
+   "t1": 45.41
+  },
+  {
+   "id": "n9a",
+   "who": "N",
+   "text": "Tengah malam,",
+   "t0": 46.1,
+   "t1": 46.83
+  },
+  {
+   "id": "n9b",
+   "who": "N",
+   "text": "suasana desa sangat sunyi.",
+   "t0": 47.11,
+   "t1": 48.89
+  },
+  {
+   "id": "n10a",
+   "who": "N",
+   "text": "Tiba-tiba",
+   "t0": 49.54,
+   "t1": 50.18
+  },
+  {
+   "id": "n10b",
+   "who": "N",
+   "text": "terdengar suara...",
+   "t0": 50.38,
+   "t1": 51.45
+  },
+  {
+   "id": "n11a",
+   "who": "N",
+   "text": "KREEEKK...",
+   "t0": 52.23,
+   "t1": 52.93
+  },
+  {
+   "id": "n11b",
+   "who": "N",
+   "text": "KREEEKK...",
+   "t0": 53.81,
+   "t1": 54.6
+  },
+  {
+   "id": "n12",
+   "who": "N",
+   "text": "Pagar rumah mulai bergerak sendiri!",
+   "t0": 54.84,
+   "t1": 56.93
+  },
+  {
+   "id": "eb1",
+   "who": "E",
+   "text": "Ssst!",
+   "t0": 57.45,
+   "t1": 57.63
+  },
+  {
+   "id": "eb2",
+   "who": "E",
+   "text": "Itu dia!",
+   "t0": 58.01,
+   "t1": 58.48
+  },
+  {
+   "id": "eb3",
+   "who": "E",
+   "text": "Cepat nyalakan lampunya!",
+   "t0": 58.78,
+   "t1": 59.78
+  },
+  {
+   "id": "n13",
+   "who": "N",
+   "text": "Mereka langsung keluar untuk menangkap pelakunya.",
+   "t0": 60.3,
+   "t1": 62.83
+  },
+  {
+   "id": "n14",
+   "who": "N",
+   "text": "Tapi saat lampu dinyalakan...",
+   "t0": 63.4,
+   "t1": 65.14
+  },
+  {
+   "id": "n15",
+   "who": "N",
+   "text": "Mereka semua terkejut!",
+   "t0": 65.51,
+   "t1": 66.83
+  },
+  {
+   "id": "n16a",
+   "who": "N",
+   "text": "Ternyata bukan pencuri,",
+   "t0": 67.38,
+   "t1": 69.02
+  },
+  {
+   "id": "n16b",
+   "who": "N",
+   "text": "bukan hantu,",
+   "t0": 69.22,
+   "t1": 70.23
+  },
+  {
+   "id": "n16c",
+   "who": "N",
+   "text": "apalagi makhluk misterius.",
+   "t0": 70.46,
+   "t1": 72.22
+  },
+  {
+   "id": "n17",
+   "who": "N",
+   "text": "Pelakunya adalah seekor kambing besar milik Pak RT!",
+   "t0": 72.68,
+   "t1": 76.24
+  },
+  {
+   "id": "n18",
+   "who": "N",
+   "text": "Kambing itu ternyata sering menggaruk-garukkan badannya ke pagar sampai pagar bergeser.",
+   "t0": 76.83,
+   "t1": 82.35
+  },
+  {
+   "id": "n19a",
+   "who": "N",
+   "text": "Lebih parahnya lagi,",
+   "t0": 82.61,
+   "t1": 83.8
+  },
+  {
+   "id": "n19b",
+   "who": "N",
+   "text": "kambing itu selalu kembali karena mengira pagar rumah Ibu Anti",
+   "t0": 84.13,
+   "t1": 87.76
+  },
+  {
+   "id": "n19c",
+   "who": "N",
+   "text": "adalah tempat garukan pribadinya!",
+   "t0": 88.06,
+   "t1": 90.02
+  },
+  {
+   "id": "db1",
+   "who": "D",
+   "text": "Lhooo!",
+   "t0": 90.73,
+   "t1": 91.3
+  },
+  {
+   "id": "db2",
+   "who": "D",
+   "text": "Cuma kambing?!",
+   "t0": 91.64,
+   "t1": 92.71
+  },
+  {
+   "id": "db3",
+   "who": "D",
+   "text": "Kukira monster pagar!",
+   "t0": 93.1,
+   "t1": 94.79
+  },
+  {
+   "id": "ib1",
+   "who": "I",
+   "text": "Jadi selama ini kambing Pak RT yang bikin pagar Ibu berantakan?!",
+   "t0": 95.04,
+   "t1": 98.26
+  },
+  {
+   "id": "n20",
+   "who": "N",
+   "text": "Embul akhirnya punya ide.",
+   "t0": 98.97,
+   "t1": 100.5
+  },
+  {
+   "id": "n21a",
+   "who": "N",
+   "text": "Mereka memasang tiang kayu khusus di dekat kandang kambing",
+   "t0": 101.18,
+   "t1": 104.38
+  },
+  {
+   "id": "n21b",
+   "who": "N",
+   "text": "agar kambing itu bisa menggaruk badan tanpa merusak pagar.",
+   "t0": 104.64,
+   "t1": 108.11
+  },
+  {
+   "id": "n22",
+   "who": "N",
+   "text": "Sejak saat itu, pagar rumah Ibu Anti tidak pernah berpindah lagi.",
+   "t0": 108.88,
+   "t1": 113.14
+  },
+  {
+   "id": "n23",
+   "who": "N",
+   "text": "Tapi ada satu masalah baru...",
+   "t0": 114.39,
+   "t1": 116.31
+  },
+  {
+   "id": "n24",
+   "who": "N",
+   "text": "Sekarang kambing Pak RT malah menggaruk tiang listrik!",
+   "t0": 117.11,
+   "t1": 120.42
+  },
+  {
+   "id": "n25",
+   "who": "N",
+   "text": "Aduh... ada-ada saja Desa Konoha!",
+   "t0": 120.79,
+   "t1": 124.34
+  }
+ ]
+}

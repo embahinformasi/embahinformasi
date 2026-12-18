@@ -1,0 +1,7 @@
+PAGAR YANG PINDAH SENDIRI - Embah Informasi (YouTube Short 9:16, 1080x1920, 30 fps, 128,6 detik)
+Gaya: Paper Pop-up Book 3D. Tokoh sesuai cast tetap seri Embul.
+Audio: suara naratornya dan para tokoh dari file mp3 Anda, tidak diubah (hanya disusun dan di-mix). Musik dan efek suara dibuat sendiri (sintetis).
+Loudness akhir: -14 LUFS, puncak -3 dBFS.
+Catatan: tulisan "FOLLOW EMBAH INFORMASI" dan lonceng di akhir hanya visual (naskah tidak punya kalimat ajakan follow).
+Tag naskah seperti [curious] tidak tampil di subtitle.
+Kredit: Lemo-Opuscar (three.js), font Fredoka, tekstur kayu dan model Poly Haven (CC0).
