@@ -20,3 +20,6 @@ Episode "Pagar yang Pindah Sendiri" (128,6 detik, 1080x1920, 30 fps). Dipakai se
 4. Untuk upload batas 30 MB, kompres ke sekitar 1300 kbps.
 
 Aset (`assets/`, `fonts/`) berasal dari Poly Haven (CC0) dan Lemo-Opuscar; tidak disertakan di repo ini.
+
+## Tokoh
+`skills/embul-popup-book-series/` berisi kode dan acuan tokoh seri Embul, termasuk Kakek Madas (penjaga kebun dan gunung). Folder `examples/` tidak diubah.
