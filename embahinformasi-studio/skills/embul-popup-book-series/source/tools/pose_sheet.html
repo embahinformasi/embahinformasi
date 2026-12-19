@@ -1,0 +1,15 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../fonts/fonts.css"></head><body style="margin:0"><canvas id="c" width="2000" height="1000"></canvas>
+<!-- Body check: draws every (character, pose) with the canvas border (red) and ground line y=900 (blue). Edit USED, serve the project folder, open this page (copy it to the project root). Feet below the blue line or cut by the red border = bug. -->
+<script type="module">
+import * as A from './art.js';
+const USED = { anik: ['berdiri','dudukLantai','jongkok','duduk','lompatKaget','menunjuk'], igit: ['berdiri','dudukLantai','tertawaTerbahak'] };
+const c = document.getElementById('c'), x = c.getContext('2d'); x.fillStyle = '#e9f7e0'; x.fillRect(0, 0, 2000, 1000); x.font = '600 14px Fredoka';
+let cx = 4, cy = 4; const s = .33;
+for (const [id, ps] of Object.entries(USED)) for (const p of ps) {
+  const cc = document.createElement('canvas'); cc.width = A.PW; cc.height = A.PH;
+  try { A.drawPerson(cc.getContext('2d'), A.CAST[id], A.pose(p, .5, A.CAST[id], 1)); } catch (e) { x.fillText('ERR ' + id + ' ' + p, cx, cy + 40); }
+  x.drawImage(cc, cx, cy, A.PW * s, A.PH * s); x.strokeStyle = '#f00'; x.strokeRect(cx, cy, A.PW * s, A.PH * s);
+  x.beginPath(); x.moveTo(cx, cy + 900 * s); x.lineTo(cx + A.PW * s, cy + 900 * s); x.strokeStyle = '#00f'; x.stroke();
+  x.fillStyle = '#222'; x.fillText(id + ' ' + p, cx, cy + A.PH * s + 14); cx += A.PW * s + 6; if (cx > 1800) { cx = 4; cy += 340; }
+}
+</script></body></html>

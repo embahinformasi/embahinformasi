@@ -5,7 +5,7 @@
 N=$1; shift
 HERE=$(cd "$(dirname "$0")/.." && pwd); LIB=${LEMO_OPUSCAR_HOME:-$HOME/lemo-opuscar}
 [ -f "$LIB/core/render/still.mjs" ] || { echo "Lemo-Opuscar tidak ditemukan di $LIB (lihat README: Cara render)"; exit 1; }
-cd "$LIB" && export LEMO_ANGLE=${LEMO_ANGLE:-swiftshader}
+cd "$LIB"
 node core/render/still.mjs "$HERE" "$@" --size 1080x1920 2>&1 | grep -E "rror|Error|problems" | head
 FILES=""; for t in "$@"; do FILES="$FILES $HERE/stills/t_$t.jpg"; done
 PY=python3; [ -x .venv/bin/python ] && PY=.venv/bin/python

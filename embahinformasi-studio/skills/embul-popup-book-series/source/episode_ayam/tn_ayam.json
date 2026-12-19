@@ -1,0 +1,338 @@
+{
+ "s0": 0.01,
+ "s1": 127.08,
+ "clauses": [
+  {
+   "id": "n01",
+   "text": "Suatu pagi, warga desa dibuat panik!",
+   "t0": 0.01,
+   "t1": 2.09
+  },
+  {
+   "id": "n02",
+   "text": "Ayam-ayam mereka hilang satu per satu secara misterius!",
+   "t0": 2.62,
+   "t1": 5.81
+  },
+  {
+   "id": "n03",
+   "text": "Anehnya, tidak ada kandang yang rusak, tidak ada bulu berserakan, bahkan tidak ditemukan jejak pencuri!",
+   "t0": 6.38,
+   "t1": 12.8
+  },
+  {
+   "id": "n04",
+   "text": "Embul yang penasaran memutuskan menyelidiki kejadian tersebut.",
+   "t0": 13.61,
+   "t1": 16.57
+  },
+  {
+   "id": "n05",
+   "text": "Bersama Igit, ia memeriksa kandang dan menemukan sesuatu yang mencurigakan.",
+   "t0": 17.17,
+   "t1": 21.09
+  },
+  {
+   "id": "n06",
+   "text": "Setiap malam, ada jejak kaki kecil di dekat kandang ayam!",
+   "t0": 21.92,
+   "t1": 25.06
+  },
+  {
+   "id": "n07",
+   "text": "Embul kemudian punya ide cerdik.",
+   "t0": 25.93,
+   "t1": 27.61
+  },
+  {
+   "id": "n08",
+   "text": "Ia membuat kamera pengawas sederhana menggunakan ponsel bekas untuk merekam siapa pun yang mendekati kandang.",
+   "t0": 27.99,
+   "t1": 33.73
+  },
+  {
+   "id": "n09",
+   "text": "Malam pun tiba.",
+   "t0": 34.59,
+   "t1": 35.37
+  },
+  {
+   "id": "n10",
+   "text": "Embul dan Igit menunggu hasil rekamannya dengan penasaran.",
+   "t0": 35.82,
+   "t1": 38.5
+  },
+  {
+   "id": "n11",
+   "text": "Keesokan paginya, Embul langsung memeriksa rekaman tersebut.",
+   "t0": 39.41,
+   "t1": 44.18
+  },
+  {
+   "id": "n12",
+   "text": "Ternyata... ada seekor hewan berbulu yang datang diam-diam dan membawa kabur ayam!",
+   "t0": 45.23,
+   "t1": 49.51
+  },
+  {
+   "id": "n13",
+   "text": "Embul segera menyiapkan perangkap pengamatan yang aman menggunakan keranjang dan umpan makanan.",
+   "t0": 50.42,
+   "t1": 54.92
+  },
+  {
+   "id": "n14",
+   "text": "Malam berikutnya, perangkap itu akhirnya berhasil!",
+   "t0": 55.71,
+   "t1": 58.33
+  },
+  {
+   "id": "n15",
+   "text": "Namun, saat Embul memeriksa hasilnya, semua orang terkejut!",
+   "t0": 59.13,
+   "t1": 62.38
+  },
+  {
+   "id": "n16",
+   "text": "Ternyata pelakunya bukan musang, bukan pencuri, melainkan seekor anjing kecil milik Dudut!",
+   "t0": 63.15,
+   "t1": 68.76
+  },
+  {
+   "id": "n17",
+   "text": "Lebih mengejutkan lagi, anjing itu ternyata tidak memakan ayam.",
+   "t0": 69.61,
+   "t1": 73.19
+  },
+  {
+   "id": "n18",
+   "text": "Ia hanya membawa ayam-ayam tersebut ke sudut kebun karena mengira mereka sedang bermain dengannya!",
+   "t0": 73.77,
+   "t1": 78.83
+  },
+  {
+   "id": "n19",
+   "text": "Dudut pun akhirnya mengaku bahwa ia sering memberikan makanan kepada anjing itu di dekat kandang ayam.",
+   "t0": 79.91,
+   "t1": 84.71
+  },
+  {
+   "id": "n20",
+   "text": "Sejak saat itu, Embul membantu warga mengamankan kandang dan mengajari Dudut memberi makan anjingnya jauh dari kandang ayam.",
+   "t0": 85.58,
+   "t1": 91.86
+  },
+  {
+   "id": "n21",
+   "text": "Akhirnya, ayam-ayam warga kembali aman.",
+   "t0": 92.57,
+   "t1": 94.59
+  },
+  {
+   "id": "n22",
+   "text": "Tapi ada satu kejutan lagi!",
+   "t0": 95.3,
+   "t1": 96.81
+  },
+  {
+   "id": "n23",
+   "text": "Ternyata anjing Dudut masih membawa satu benda dari kandang...",
+   "t0": 97.47,
+   "t1": 100.65
+  },
+  {
+   "id": "n24",
+   "text": "Sebuah sandal milik Pak RT!",
+   "t0": 101.18,
+   "t1": 102.84
+  },
+  {
+   "id": "n25",
+   "text": "Waduh! Ternyata bukan cuma ayam yang suka diajak bermain!",
+   "t0": 103.58,
+   "t1": 106.75
+  },
+  {
+   "id": "n26",
+   "text": "Dari kejadian ini, Embul belajar bahwa sebelum menuduh seseorang, kita harus mencari bukti dan menyelidiki masalah dengan teliti.",
+   "t0": 107.83,
+   "t1": 114.86
+  },
+  {
+   "id": "n27",
+   "text": "Nah, ternyata setiap masalah selalu punya cerita yang tidak terduga!",
+   "t0": 116.0,
+   "t1": 119.78
+  },
+  {
+   "id": "n28",
+   "text": "Jangan lupa follow EMBAH INFORMASI supaya kalian tidak ketinggalan petualangan seru Embul berikutnya!",
+   "t0": 120.41,
+   "t1": 124.95
+  },
+  {
+   "id": "n29",
+   "text": "Sampai jumpa di cerita selanjutnya!",
+   "t0": 125.44,
+   "t1": 127.08
+  }
+ ],
+ "pauses": [
+  [
+   2.09,
+   2.62
+  ],
+  [
+   5.8100000000000005,
+   6.38
+  ],
+  [
+   7.0,
+   7.36
+  ],
+  [
+   8.81,
+   9.18
+  ],
+  [
+   10.83,
+   11.03
+  ],
+  [
+   12.8,
+   13.61
+  ],
+  [
+   16.57,
+   17.17
+  ],
+  [
+   17.77,
+   18.07
+  ],
+  [
+   21.09,
+   21.92
+  ],
+  [
+   25.060000000000002,
+   25.93
+  ],
+  [
+   27.61,
+   27.990000000000002
+  ],
+  [
+   33.730000000000004,
+   34.59
+  ],
+  [
+   35.37,
+   35.82
+  ],
+  [
+   38.5,
+   39.410000000000004
+  ],
+  [
+   40.28,
+   40.69
+  ],
+  [
+   42.57,
+   43.15
+  ],
+  [
+   44.18,
+   45.230000000000004
+  ],
+  [
+   49.51,
+   50.42
+  ],
+  [
+   54.92,
+   55.71
+  ],
+  [
+   56.52,
+   56.800000000000004
+  ],
+  [
+   58.33,
+   59.13
+  ],
+  [
+   61.0,
+   61.31
+  ],
+  [
+   62.38,
+   63.15
+  ],
+  [
+   65.84,
+   66.32000000000001
+  ],
+  [
+   68.76,
+   69.61
+  ],
+  [
+   70.63,
+   71.06
+  ],
+  [
+   73.19,
+   73.77
+  ],
+  [
+   78.83,
+   79.91
+  ],
+  [
+   84.71000000000001,
+   85.58
+  ],
+  [
+   91.86,
+   92.57000000000001
+  ],
+  [
+   94.59,
+   95.3
+  ],
+  [
+   96.81,
+   97.47
+  ],
+  [
+   100.65,
+   101.18
+  ],
+  [
+   102.84,
+   103.58
+  ],
+  [
+   106.75,
+   107.83
+  ],
+  [
+   111.51,
+   111.8
+  ],
+  [
+   114.86,
+   116.0
+  ],
+  [
+   119.78,
+   120.41
+  ],
+  [
+   124.95,
+   125.44
+  ]
+ ]
+}

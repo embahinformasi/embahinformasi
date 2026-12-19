@@ -1,0 +1,5 @@
+# Episode 'Surat Mbah Wiryo' (fast 2D renderer)
+Renders the locked cast with `drawPerson` on a plain 2D canvas in headless Chromium (no 3D, no swiftshader). About 3.7 fps on 1 CPU core, so a 140 s video (4192 frames) takes about 19 min in 5 chunks of 250 s.
+Files: `scene.js` (shots, subtitles, page-turn transition, grain), `r.py` (stills and chunked render; `python r.py stills 3 8 14` or `python r.py video <first_frame> 4192 pN.mp4`, prints NEXT), `mk.py` (clause list), `al2.py` (pause alignment), `asr.py` (verify audio with sherpa-onnx Whisper), `mix.py` (synth music box/kalimba, page whoosh, chimes, footsteps; ducking under voice).
+Copy `art.js` and `engine/` from `source/` next to these files. Edit `SHOTS`/`SUB` timings for a new story (anchors from the pauses). New story = new `S` shots array and `SUB` list.
+Ports to reuse: `who(name, x, T, {pose, face, dir, y, s, local, delay})`, `backdrop(mood, L, {village, bridge, bare})`, `front(mood)`, `letterCard`, `zoom`, `lantern`, `box`, `env`.

@@ -1,0 +1,275 @@
+{
+ "dur": 140.0,
+ "oI": 68.85,
+ "oE": 85.616125,
+ "d1": 10.766125000000002,
+ "d2": 26.338791666666665,
+ "clauses": [
+  {
+   "id": "n01",
+   "who": "N",
+   "text": "Di sebuah desa kecil,",
+   "t0": 0.28,
+   "t1": 1.56
+  },
+  {
+   "id": "n02",
+   "who": "N",
+   "text": "tinggallah seorang ibu bernama Ibu Anti bersama anak perempuannya yang bernama Embul.",
+   "t0": 1.9,
+   "t1": 7.12
+  },
+  {
+   "id": "n03",
+   "who": "N",
+   "text": "Setiap hari, Ibu Anti berjualan di warung kecil miliknya.",
+   "t0": 7.88,
+   "t1": 11.19
+  },
+  {
+   "id": "n04",
+   "who": "N",
+   "text": "Sementara Embul selalu setia membantu ibunya,",
+   "t0": 11.67,
+   "t1": 14.49
+  },
+  {
+   "id": "n05",
+   "who": "N",
+   "text": "mulai dari melayani pembeli sampai merapikan barang dagangan.",
+   "t0": 14.89,
+   "t1": 18.43
+  },
+  {
+   "id": "n06",
+   "who": "N",
+   "text": "Embul memang anak yang rajin.",
+   "t0": 19.33,
+   "t1": 20.9
+  },
+  {
+   "id": "n07",
+   "who": "N",
+   "text": "Dia sangat menyayangi ibunya dan nggak pernah tega melihat Ibu Anti bekerja sendirian.",
+   "t0": 21.29,
+   "t1": 26.22
+  },
+  {
+   "id": "n08",
+   "who": "N",
+   "text": "Namun, suatu hari…",
+   "t0": 27.07,
+   "t1": 28.27
+  },
+  {
+   "id": "n09",
+   "who": "N",
+   "text": "kejadian tak terduga terjadi.",
+   "t0": 28.7,
+   "t1": 30.49
+  },
+  {
+   "id": "n10",
+   "who": "N",
+   "text": "Kotak uang hasil jualan Ibu Anti tiba-tiba menghilang!",
+   "t0": 31.27,
+   "t1": 34.87
+  },
+  {
+   "id": "n11",
+   "who": "N",
+   "text": "Ibu Anti langsung panik.",
+   "t0": 35.62,
+   "t1": 36.99
+  },
+  {
+   "id": "n12",
+   "who": "N",
+   "text": "Warga yang berada di sekitar warung pun ikut heboh.",
+   "t0": 37.33,
+   "t1": 40.1
+  },
+  {
+   "id": "n13",
+   "who": "N",
+   "text": "Kebetulan, saat kotak uang itu terakhir terlihat,",
+   "t0": 40.75,
+   "t1": 46.13
+  },
+  {
+   "id": "n14",
+   "who": "N",
+   "text": "Embul sedang berada di dekat pintu warung.",
+   "t0": 47.05,
+   "t1": 49.8
+  },
+  {
+   "id": "n15",
+   "who": "N",
+   "text": "Tanpa mencari tahu lebih dulu,",
+   "t0": 49.9,
+   "t1": 51.96
+  },
+  {
+   "id": "n16",
+   "who": "N",
+   "text": "beberapa warga langsung menuduh Embul sebagai pencurinya.",
+   "t0": 52.75,
+   "t1": 58.24
+  },
+  {
+   "id": "n17",
+   "who": "N",
+   "text": "Embul terkejut.",
+   "t0": 58.95,
+   "t1": 61.3
+  },
+  {
+   "id": "n18",
+   "who": "N",
+   "text": "Dia berusaha menjelaskan bahwa dirinya sama sekali nggak mengambil uang tersebut.",
+   "t0": 61.74,
+   "t1": 68.26
+  },
+  {
+   "id": "i1",
+   "who": "I",
+   "text": "Embul, Nak…",
+   "t0": 68.97,
+   "t1": 70.0
+  },
+  {
+   "id": "i2",
+   "who": "I",
+   "text": "Ibu tahu kamu nggak mungkin melakukan itu.",
+   "t0": 70.45,
+   "t1": 73.94
+  },
+  {
+   "id": "i3",
+   "who": "I",
+   "text": "Tapi, coba ceritakan apa yang sebenarnya kamu lihat.",
+   "t0": 74.24,
+   "t1": 78.95
+  },
+  {
+   "id": "n19",
+   "who": "N",
+   "text": "Embul mulai berpikir.",
+   "t0": 79.78,
+   "t1": 81.56
+  },
+  {
+   "id": "n20",
+   "who": "N",
+   "text": "Tiba-tiba, dia teringat sesuatu.",
+   "t0": 81.84,
+   "t1": 84.98
+  },
+  {
+   "id": "e1",
+   "who": "E",
+   "text": "Tunggu…",
+   "t0": 85.73,
+   "t1": 88.0
+  },
+  {
+   "id": "e2",
+   "who": "E",
+   "text": "aku ingat sesuatu!",
+   "t0": 88.61,
+   "t1": 90.53
+  },
+  {
+   "id": "e3",
+   "who": "E",
+   "text": "Sebelum kotak uang itu hilang,",
+   "t0": 91.11,
+   "t1": 93.05
+  },
+  {
+   "id": "e4",
+   "who": "E",
+   "text": "aku sempat melihat seekor hewan melintas di depan warung.",
+   "t0": 93.36,
+   "t1": 96.27
+  },
+  {
+   "id": "e5",
+   "who": "E",
+   "text": "Tapi…",
+   "t0": 96.87,
+   "t1": 97.43
+  },
+  {
+   "id": "e6",
+   "who": "E",
+   "text": "apa warga bakal percaya kalau aku cerita begitu?",
+   "t0": 97.8,
+   "t1": 100.51
+  },
+  {
+   "id": "n21",
+   "who": "N",
+   "text": "Tapi, apakah penglihatannya itu bisa menjadi petunjuk untuk menemukan pencuri sebenarnya?",
+   "t0": 101.37,
+   "t1": 106.15
+  },
+  {
+   "id": "n22",
+   "who": "N",
+   "text": "Sekarang Embul harus mengambil keputusan.",
+   "t0": 106.9,
+   "t1": 109.25
+  },
+  {
+   "id": "n23",
+   "who": "N",
+   "text": "Apakah dia akan mencari bukti sendiri untuk membuktikan bahwa dirinya tidak bersalah?",
+   "t0": 110.04,
+   "t1": 114.26
+  },
+  {
+   "id": "n24",
+   "who": "N",
+   "text": "Atau meminta bantuan warga agar bisa menemukan siapa sebenarnya yang mengambil kotak uang milik Ibu Anti?",
+   "t0": 115.06,
+   "t1": 120.96
+  },
+  {
+   "id": "n25",
+   "who": "N",
+   "text": "Opsi A: Embul mencari bukti sendiri.",
+   "t0": 121.72,
+   "t1": 124.7
+  },
+  {
+   "id": "n26",
+   "who": "N",
+   "text": "Opsi B: Embul meminta bantuan warga.",
+   "t0": 125.39,
+   "t1": 128.6
+  },
+  {
+   "id": "n27",
+   "who": "N",
+   "text": "Menurut kalian, Embul harus pilih yang mana?",
+   "t0": 129.25,
+   "t1": 131.34
+  },
+  {
+   "id": "n28",
+   "who": "N",
+   "text": "Tulis pilihan kalian di kolom komentar!",
+   "t0": 131.95,
+   "t1": 133.75
+  },
+  {
+   "id": "n29",
+   "who": "N",
+   "text": "Jangan lupa follow channel Embah Informasi supaya nggak ketinggalan episode selanjutnya!",
+   "t0": 134.42,
+   "t1": 139.12
+  }
+ ]
+}
