@@ -79,7 +79,7 @@ window.render = () => {
       const col = i % cols, row = (i / cols) | 0, sc = mode === 'cast' ? (REL[name] ?? .9) : 1;
       const dw = mode === 'cast' ? cw * .8 * sc : cw * 1.15, dh = dw * A.PH / A.PW;
       if (mode === 'cast') { const baseY = row * ch + ch - 40; x.drawImage(c, col * cw + (cw - dw) / 2, baseY - dh * .94, dw, dh); }
-      else { const hw = cw * .78, hh = hw * 520 / A.PW; x.drawImage(c, 0, 90, A.PW, 520, col * cw + (cw - hw) / 2, row * ch + 14, hw, hh); }
+      else { const hw = cw * .78, hh = hw * 520 / A.PW0; x.drawImage(c, A.PADX, A.PADT + 90, A.PW0, 520, col * cw + (cw - hw) / 2, row * ch + 14, hw, hh); }
       x.fillText(name, col * cw + cw / 2, row * ch + ch - (mode === 'cast' ? 8 : 18));
     });
     return;

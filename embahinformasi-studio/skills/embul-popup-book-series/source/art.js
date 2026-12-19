@@ -29,7 +29,8 @@ export function toneCanvas(c, mode) {
 }
 
 // ---------------------------------------------------------------- PEOPLE
-export const PW = 620, PH = 960;
+export const PW0 = 620, PH0 = 960, PADX = 240, PADT = 110;   // the figure is laid out in a 620x960 box; the canvas has free room around it so hands, props and big movements are never cut at the edge
+export const PW = PW0 + 2 * PADX, PH = PH0 + PADT;   // canvas size. The standing point (feet) is at x = PADX + 310, y = PADT + 900
 export const CAST = {
   anik: { skin: '#e3a97a', skinS: '#cc8c5c', hair: '#1f1410', hairS: '#120a07', top: '#2fb8a6', topS: '#1f8f80', bottom: '#2fb8a6', bottomS: '#1f8f80', apron: '#ffb13b', apronS: '#d98a14', shoe: '#7a3d2b', body: 'dress', hat: 'braids', ribbon: '#ffd23f', kid: true },
   nenek: { skin: '#dba37a', skinS: '#c28660', hair: '#2b1a14', hairS: '#1a0f0b', top: '#e8704a', topS: '#c4502d', bottom: '#8a5a33', bottomS: '#6a4222', shoe: '#5a3a28', body: 'kebaya', hat: 'bun', sash: '#f2c14e', sashS: '#d19f2a' },
@@ -66,15 +67,24 @@ function limb(a, x0, y0, ang, len, wd, col, colS) {
   rr(a, -wd / 2, -wd * .35, wd, len + wd * .35, wd / 2); sh(a, col, LW2 + 1);
   a.restore();
 }
+function handFK(sx, sy, side, ang, fore, k = 1) {   // where the hand ends up (drawing coordinates, before the body transform)
+  const up = 118 * k, lo = 112 * k, t1 = ang * side, t2 = t1 + fore * side;
+  const ex = sx - Math.sin(t1) * (up - 6), ey = sy + Math.cos(t1) * (up - 6);
+  return [ex - Math.sin(t2) * (lo + 6), ey + Math.cos(t2) * (lo + 6)];
+}
 function arm(a, sx, sy, side, ang, fore, sleeve, sleeveS, skin, o = {}) {
   // side: +1 = viewer-left arm (swings -x when ang>0), -1 = viewer-right arm
-  const s = side, up = 118 * (o.arm ?? 1), lo = 112 * (o.arm ?? 1), wd = o.wd ?? 44;
+  const s = side, up = 118 * (o.arm ?? 1), lo = 112 * (o.arm ?? 1), wd = o.wd ?? 44, r = wd * .6;
   a.save(); a.translate(sx, sy); a.rotate(ang * s);
   rr(a, -wd / 2, -wd * .4, wd, up + wd * .4, wd / 2); sh(a, sleeve, LW2 + 1);
   a.translate(0, up - 6); a.rotate(fore * s);
   rr(a, -wd * .42, -wd * .3, wd * .84, lo, wd * .42); sh(a, o.sleeveFull ? sleeve : skin, LW2 + 1);
-  a.beginPath(); a.arc(0, lo + 6, wd * .6, 0, TAU); sh(a, skin, LW2 + 1);
-  if (o.hold) o.hold(a, lo + 6);
+  if (o.hold) o.hold(a, lo + 6);                                    // the held thing is drawn first, so the fist closes over it
+  const hy = lo + 6;
+  a.beginPath(); a.ellipse(s * r * .8, hy - r * .15, r * .42, r * .62, -s * .55, 0, TAU); sh(a, skin, LW2 + 1);   // thumb on the inner side
+  a.beginPath(); a.arc(0, hy, r, 0, TAU); sh(a, skin, LW2 + 1);                                                  // palm / fist
+  if (o.hold) { a.lineCap = 'round'; for (const dy of [-.4, 0, .4]) { a.beginPath(); a.moveTo(-r * .5, hy + r * dy + r * .15); a.lineTo(r * .55, hy + r * dy + r * .15); a.lineWidth = 4; a.strokeStyle = o.skinS || 'rgba(60,30,10,.45)'; a.stroke(); } }   // fingers curled round the handle
+  else { a.beginPath(); a.moveTo(-r * .45, hy + r * .55); a.lineTo(r * .45, hy + r * .55); a.lineWidth = 3; a.strokeStyle = o.skinS || 'rgba(60,30,10,.35)'; a.stroke(); }
   a.restore();
 }
 function leg(a, hx, ang, lift, col, shoe, skin, o = {}) {
@@ -121,7 +131,8 @@ function drawSeated(x, S, p) {
   x.clearRect(0, 0, PW, PH);
   const down = sit === 'lantai' ? 150 : sit === 'bangku' ? 120 : 190;
   x.save(); x.translate(0, down);
-  x.save(); x.beginPath(); x.rect(0, 0, PW, 690); x.clip(); x.drawImage(T, 0, 0); x.restore();
+  x.save(); x.beginPath(); x.rect(0, 0, PW, 690 + PADT); x.clip(); x.drawImage(T, 0, 0); x.restore();
+  x.translate(PADX, PADT);
   if (sit === 'lantai') {
     x.beginPath(); x.ellipse(cx, 690, 140 * fat + 30, 48, 0, 0, TAU); sh(x, lap, LW2);
     for (const sd of [-1, 1]) { x.beginPath(); x.ellipse(cx + sd * (150 * fat + 40), 722, 54, 28, sd * .25, 0, TAU); sh(x, S.shoe, LW2); }
@@ -147,24 +158,25 @@ export function drawPerson(x, spec, p = {}) {
     const cx = 310;
     if (babyPose === 'sit') {
       x.save(); x.translate(0, 130);                                                                      // sit lower so the baby rests on the ground line
-      x.save(); x.beginPath(); x.rect(0, 0, PW, 700); x.clip(); x.drawImage(T, 0, 0); x.restore();         // hide the standing legs
+      x.save(); x.beginPath(); x.rect(0, 0, PW, 700 + PADT); x.clip(); x.drawImage(T, 0, 0); x.restore(); x.translate(PADX, PADT);         // hide the standing legs
       x.beginPath(); x.ellipse(cx, 690, 150, 46, 0, 0, TAU); sh(x, spec.bottom, LW2);                       // diaper/romper bottom
       for (const sd of [-1, 1]) { x.beginPath(); x.ellipse(cx + sd * 128, 722, 44, 26, sd * .25, 0, TAU); sh(x, spec.shoe, LW2); } // feet stick out to the sides
       x.restore();
     } else {
-      x.save(); x.beginPath(); x.rect(0, 0, PW, 740); x.clip(); x.drawImage(T, 0, 0); x.restore();
+      x.save(); x.beginPath(); x.rect(0, 0, PW, 740 + PADT); x.clip(); x.drawImage(T, 0, 0); x.restore(); x.save(); x.translate(PADX, PADT);
       x.beginPath(); x.ellipse(cx, 720, 138, 54, 0, 0, TAU); sh(x, spec.bottom, LW2);
       for (const sd of [-1, 1]) { x.beginPath(); x.ellipse(cx + sd * 66, 790, 30, 50, 0, 0, TAU); sh(x, spec.skin, LW2); x.beginPath(); x.ellipse(cx + sd * 66, 826, 38, 20, 0, 0, TAU); sh(x, spec.shoe, LW2); }
       x.beginPath(); x.roundRect(cx - 215, 700, 430, 70, 34); sh(x, holdCol, LW2);                      // the parent's forearm under the baby
+      x.restore();
     }
     return;
   }
-  const S = spec, { tear = 0, walk = 0, stride = 0, armL = .12, armR = .12, foreL = .15, foreR = .15, mouth = 'smile', eyes = 'open', brow = 'flat', look = [0, 0], blink = 0, lean = 0, sweat = 0, puff = 0, hold = null } = p;
+  const S = spec, { tear = 0, walk = 0, stride = 0, armL = .12, armR = .12, foreL = .15, foreR = .15, mouth = 'smile', eyes = 'open', brow = 'flat', look = [0, 0], blink = 0, lean = 0, sweat = 0, puff = 0, hold = null, holdL = null } = p;
   const { squash = 1, hop = 0, shake = 0, legL = null, legR = null, fx = null, fxT = 0, fxSide = 1 } = p;
   x.clearRect(0, 0, PW, PH);
   // speed options for long renders (default off): globalThis.PK = texture scale (e.g. .6), globalThis.FASTCUT = cheaper paper edge
   const K = globalThis.PK || 1, W = cv(Math.round(PW * K), Math.round(PH * K)), a = W.getContext('2d'), fat = S.fat ?? 1;
-  a.setTransform(K, 0, 0, K, 0, 0);
+  a.setTransform(K, 0, 0, K, PADX * K, PADT * K);
   a.save(); a.translate(310 + shake, 900 - hop); a.scale(1 / Math.sqrt(squash), squash); a.rotate(lean); a.translate(-310, -900);
   const cx = 310, hy = 300;
   // ----- hair/hat that sit behind the head
@@ -275,8 +287,9 @@ export function drawPerson(x, spec, p = {}) {
     a.beginPath(); a.moveTo(cx + 28, 500); a.lineTo(cx + 98, 500); a.moveTo(cx + 63, 476); a.lineTo(cx + 63, 538); a.lineWidth = 5; a.strokeStyle = S.topS; a.stroke();
     rr(a, cx - tw + 30, 600 - 0, 1, 1, 0);
   }
-  arm(a, cx - tw + 12, 458, 1, armL, foreL, sleeveCol, S.topS, S.skin, { sleeveFull: false, arm: S.baby ? .7 : S.kid ? .92 : 1 });
-  arm(a, cx + tw - 12, 458, -1, armR, foreR, sleeveCol, S.topS, S.skin, { sleeveFull: false, arm: S.baby ? .7 : S.kid ? .92 : 1, hold });
+  const armK = S.baby ? .7 : S.kid ? .92 : 1, armArgs = [[1, cx - tw + 12, armL, foreL, holdL], [-1, cx + tw - 12, armR, foreR, hold]];
+  const drawArms = () => { for (const [sd, ax, ag, fr, hd] of armArgs) arm(a, ax, 458, sd, ag, fr, sleeveCol, S.topS, S.skin, { sleeveFull: false, arm: armK, hold: hd, skinS: S.skinS }); };
+  drawArms();
   // ----- head
   const rx = S.baby ? 205 : S.kid ? 158 : 150, ry = S.baby ? 188 : S.kid ? 146 : 140;
   const head = () => { a.beginPath(); a.ellipse(cx, hy, rx, ry, 0, 0, TAU); };
@@ -398,11 +411,23 @@ export function drawPerson(x, spec, p = {}) {
   else if (mouth === 'sad') { a.beginPath(); a.moveTo(mx - 28, my + 12); a.quadraticCurveTo(mx, my - 14, mx + 28, my + 12); a.stroke(); }
   else if (mouth === 'flat') { a.beginPath(); a.moveTo(mx - 28, my + 2); a.lineTo(mx + 28, my - 2); a.stroke(); }
   if (tear > 0) for (const sd of [-1, 1]) { const tx = cx + sd * (ex + 6), ty = ey + 46 + tear * 30; a.beginPath(); a.moveTo(tx, ty - 24); a.quadraticCurveTo(tx + 20, ty + 10, tx, ty + 14); a.quadraticCurveTo(tx - 20, ty + 10, tx, ty - 24); sh(a, '#9fd8ff', 4); }
+  // a hand raised to the face or hair is drawn once more on top of the head (the head is drawn after the arms and would hide it)
+  for (const [sd, ax, ag, fr] of armArgs) { const [hx2, hy2] = handFK(ax, 458, sd, ag, fr, armK); if (hy2 < 480 && Math.abs(hx2 - cx) < rx + 90) { a.save(); a.beginPath(); a.rect(cx - rx - 100, hy - ry - 160, 2 * rx + 200, 2 * ry + 270); a.clip(); drawArms(); a.restore(); break; } }
   // sweat drop, puff
   if (sweat > 0) { const sy = hy - 40 + sweat * 80; a.beginPath(); a.moveTo(cx + 150, sy - 34); a.quadraticCurveTo(cx + 182, sy + 6, cx + 150, sy + 12); a.quadraticCurveTo(cx + 118, sy + 6, cx + 150, sy - 34); sh(a, '#bfe8ff', 5); }
   a.restore();
   if (fx) drawFx(a, fx, 310, 300, fxT, fxSide, S.kid ? 158 : 150);
   x.drawImage(finishCut(W, 16 * K, { grainA: .7, fast: !!globalThis.FASTCUT }), 0, 0, PW, PH);
+}
+
+export function handPos(spec, p = {}, side = 'R') {   // hand center in canvas pixels of the padded canvas (PW x PH), after lean / shake / hop / squash
+  const fat = spec.fat ?? 1, tw = 128 * fat, k = spec.baby ? .7 : spec.kid ? .92 : 1, R = side === 'R';
+  const [hx, hy] = R ? handFK(310 + tw - 12, 458, -1, p.armR ?? .12, p.foreR ?? .15, k) : handFK(310 - tw + 12, 458, 1, p.armL ?? .12, p.foreL ?? .15, k);
+  const sq = p.squash ?? 1, c = Math.cos(p.lean ?? 0), sn_ = Math.sin(p.lean ?? 0);
+  let dx = hx - 310, dy = hy - 900;
+  [dx, dy] = [dx * c - dy * sn_, dx * sn_ + dy * c];
+  dx /= Math.sqrt(sq); dy *= sq;
+  return [PADX + 310 + (p.shake ?? 0) + dx, PADT + 900 - (p.hop ?? 0) + dy];
 }
 
 // ---------------------------------------------------------------- PROPS (all take a palette object P)
@@ -667,7 +692,7 @@ function rodHold(armSum, o = {}) {
     a.save(); a.rotate(armSum); a.rotate(beta);
     const tipX = bend * 60, tipY = -len;
     a.beginPath(); a.moveTo(-10, 34); a.lineTo(-3, tipY); a.quadraticCurveTo(bend * 10, tipY * .6, tipX, tipY + bend * 30); a.lineTo(tipX + 5, tipY + bend * 30); a.quadraticCurveTo(bend * 10 + 8, tipY * .6, 10, 34); a.closePath(); sh(a, '#8a5a2b', 4);
-    a.beginPath(); a.arc(0, 4, 17, 0, TAU); sh(a, '#4a4a4a', 4);
+    a.beginPath(); a.arc(20, 30, 15, 0, TAU); sh(a, '#4a4a4a', 4);
     const tx = tipX + 1, ty = tipY + bend * 30;
     a.rotate(-beta);   // net rotation is now zero: +y is straight down on screen (world frame)
     const wx = Math.sin(beta + armSum) * 0, ox = tx, oy = ty;
@@ -688,6 +713,25 @@ function rodHold(armSum, o = {}) {
   };
 }
 const withRod = (S, tx, ty, o, extra = {}) => { const r = reach('R', tx, ty, S); return { ...r, ...reach('L', tx - 46, ty + 26, S), hold: rodHold(r.armR + r.foreR, o), ...extra }; };
+// ---- carried things (right hand). Drawn first and in a world-aligned frame, so the fist closes over the handle and the thing hangs, leans or points the way it would in real life.
+// rot = tilt in radians, clockwise (for the flashlight: direction of the beam, 0 = pointing right). Grip point = (0,0).
+const E01 = u => { u = Math.max(0, Math.min(1, u)); return u * u * (3 - 2 * u); };
+const ITEM = {
+  tongkat: (a, o) => { const len = o.len ?? 340; rr(a, -8, -34, 16, len + 34, 7); sh(a, '#8a5a2b', 5); a.beginPath(); a.arc(0, -36, 17, 0, TAU); sh(a, '#6a3f1c', 5); rr(a, -10, len - 14, 20, 16, 5); sh(a, '#3a2a1c', 4); },
+  cangkul: (a, o) => { const len = o.len ?? 380; rr(a, -7, -110, 14, len + 110, 6); sh(a, '#8a5a2b', 5); a.beginPath(); a.moveTo(-7, len - 14); a.lineTo(64, len + 8); a.lineTo(64, len + 70); a.lineTo(38, len + 70); a.lineTo(-7, len + 22); a.closePath(); sh(a, '#9aa0aa', 5); },
+  payung: (a, o) => { rr(a, -6, -30, 12, 120, 6); sh(a, '#5a3416', 4); a.beginPath(); a.arc(-14, 92, 14, 0, Math.PI); a.lineWidth = 7; a.strokeStyle = '#5a3416'; a.stroke(); rr(a, -4, -210, 8, 190, 4); sh(a, '#444', 3);
+    a.beginPath(); a.moveTo(-170, -205); a.quadraticCurveTo(-120, -340, 0, -350); a.quadraticCurveTo(120, -340, 170, -205); a.quadraticCurveTo(110, -225, 85, -205); a.quadraticCurveTo(45, -225, 0, -205); a.quadraticCurveTo(-45, -225, -85, -205); a.quadraticCurveTo(-110, -225, -170, -205); a.closePath(); sh(a, o.col ?? '#e0463a', 6);
+    a.beginPath(); for (const x of [-85, 0, 85]) { a.moveTo(0, -350); a.lineTo(x, -207); } a.lineWidth = 3.5; a.strokeStyle = 'rgba(0,0,0,.35)'; a.stroke(); },
+  ember: (a, o) => { a.beginPath(); a.moveTo(-50, 62); a.quadraticCurveTo(0, -78, 50, 62); a.lineWidth = 8; a.strokeStyle = '#555'; a.stroke();
+    a.beginPath(); a.moveTo(-60, 62); a.lineTo(60, 62); a.lineTo(46, 176); a.lineTo(-46, 176); a.closePath(); sh(a, o.col ?? '#4a90c8', 5); a.beginPath(); a.ellipse(0, 62, 60, 11, 0, 0, TAU); sh(a, '#7bb4e0', 4); },
+  senter: (a, o) => { a.beginPath(); a.moveTo(122, -20); a.lineTo(430, -125); a.lineTo(430, 125); a.lineTo(122, 20); a.closePath(); a.fillStyle = 'rgba(255,240,150,.36)'; a.fill();
+    rr(a, -22, -15, 114, 30, 9); sh(a, '#3b4a5a', 5); a.beginPath(); a.moveTo(90, -15); a.lineTo(124, -26); a.lineTo(124, 26); a.lineTo(90, 15); a.closePath(); sh(a, '#c9d2dc', 5); },
+  surat: (a, o) => { rr(a, -14, -76, 134, 96, 6); sh(a, '#fffaf0', 5); a.beginPath(); for (let i = 0; i < 4; i++) { a.moveTo(6, -54 + i * 18); a.lineTo(98 - i * 12, -54 + i * 18); } a.lineWidth = 3; a.strokeStyle = '#b8a98a'; a.stroke(); },
+  sapu: (a, o) => { rr(a, -6, -130, 12, 460, 5); sh(a, '#a56a2a', 5); a.beginPath(); a.moveTo(-28, 318); a.lineTo(28, 318); a.lineTo(58, 430); a.lineTo(-58, 430); a.closePath(); sh(a, '#d9b45a', 5); a.beginPath(); for (const x of [-30, -10, 10, 30]) { a.moveTo(x * .5, 330); a.lineTo(x * 1.6, 428); } a.lineWidth = 3; a.strokeStyle = 'rgba(90,60,20,.5)'; a.stroke(); },
+};
+const itemHold = (armSum, kind, o = {}) => (a) => { a.save(); a.rotate(armSum); a.rotate(o.rot ?? 0); ITEM[kind](a, o); a.restore(); };
+const withItem = (S, tx, ty, kind, o = {}, extra = {}) => { const r = reach('R', tx, ty, S); return { ...r, hold: itemHold(r.armR + r.foreR, kind, o), ...extra }; };
+const withItem2 = (S, tx, ty, kind, o, lx, ly, extra = {}) => ({ ...withItem(S, tx, ty, kind, o, extra), ...reach('L', lx, ly, S) });   // second hand steadies the handle
 // Outfit variants: the same character in different clothes. The face, skin, hair color, size and relations never change.
 // A.fishingOutfit(spec, overrides) puts a fishing vest and bucket hat on any character. The hat covers the hair; keep the hair color.
 export function fishingOutfit(spec, o = {}) {
@@ -699,17 +743,17 @@ CAST.dudutBarefoot = { ...CAST.dudut, shoe: CAST.dudut.skin };   // Dudut loses 
 CAST.igitMancing = fishingOutfit(CAST.igit, { bottom: '#2f4a7a', bottomS: '#223a64' });   // Igit in fishing clothes: white bucket hat with red band, orange vest, his red striped shirt, yellow boots
 export const POSE = {
   berdiri: () => ({}),
-  jalan: (t, dir = 1) => { const w = t * 7; return { walk: w, stride: .8, armL: .12 + .35 * sn(w), armR: .12 - .35 * sn(w), lean: .03 * dir }; },
-  lari: (t, dir = 1) => { const w = t * 15; return { walk: w, stride: 1.5, armL: .9 + .7 * sn(w), armR: .9 - .7 * sn(w), foreL: 1.2, foreR: 1.2, lean: .2 * dir, shake: -100 * dir, hop: 16 * Math.abs(sn(w)), fx: 'garis', fxSide: dir }; },
+  jalan: (t, dir = 1) => { const w = t * 7, b = Math.abs(sn(w)); return { walk: w, stride: .8, armL: .12 + .35 * sn(w), armR: .12 - .35 * sn(w), foreL: .2 + .35 * Math.max(0, sn(w)), foreR: .2 + .35 * Math.max(0, -sn(w)), lean: .03 * dir + .015 * sn(w), hop: 8 * b, squash: 1 - .012 * b }; },   // elbows bend on the forward swing, the body bobs on every step
+  lari: (t, dir = 1) => { const w = t * 15, b = Math.abs(sn(w)); return { walk: w, stride: 1.5, armL: .9 + .7 * sn(w), armR: .9 - .7 * sn(w), foreL: 1.35, foreR: 1.35, lean: .24 * dir, shake: -100 * dir, hop: 22 * b, squash: 1 - .05 * b, fx: 'garis', fxSide: dir }; },
   menunjuk: (t, dir = 1) => dir > 0 ? { armR: 1.5, foreR: 0, look: [1, 0], lean: .03, shake: -70 } : { armL: 1.5, foreL: 0, look: [-1, 0], lean: -.03, shake: 70 },
   melambai: (t, dir = 1) => { const o = { armR: 2.7, foreR: .55 * sn(t * 9) }; return dir > 0 ? o : { armL: o.armR, foreL: o.foreR }; },
   tepuk: (t, dir, S) => ({ ...both(310 - 20 - 8 * sn(t * 14), 520, 310 + 20 + 8 * sn(t * 14), 520, S), squash: 1 + .02 * sn(t * 14) }),
   tutupMulut: (t, dir, S) => reach('R', 322, 392, S),
   garukKepala: (t, dir, S) => ({ ...reach('R', 372 + 8 * sn(t * 10), 190, S), look: [-1, -.6] }),
   berpikirDagu: (t, dir, S) => ({ ...reach('R', 340, 418, S), look: [1, -1] }),
-  lompatGirang: (t) => { const ph = Math.abs(sn(t * 5)); return { hop: 90 * ph, squash: 1 + .14 * (1 - ph) - .06 * ph, armL: 2.8, armR: 2.8, foreL: .2, foreR: .2, legL: .35 * ph, legR: -.35 * ph, fx: ph > .8 ? 'bintang' : null, fxT: t }; },
-  lompatKaget: (t) => { const k = Math.min(1, t * 6); return { hop: 70 * Math.max(0, sn(Math.min(t * 5, Math.PI))), lean: -.14, shake: 4 * sn(t * 40) * (1 - k) + 30, armL: 2.2, armR: 2.2, foreL: -.4, foreR: -.4, legL: .3, legR: -.2, fx: 'seru', fxT: t }; },
-  terpeleset: (t) => ({ lean: .5, shake: -195, hop: 50, armL: 2.6, armR: 2.4, foreL: .6, foreR: -.5, legL: -.7, legR: .9, fx: 'bintang', fxT: t }),
+  lompatGirang: (t) => { const c = (t * 1.7) % 1, air = c > .22 ? Math.sin(Math.PI * (c - .22) / .78) : 0, crouch = c < .22 ? Math.sin(Math.PI * c / .22) : 0; return { hop: 100 * air, squash: 1 - .13 * crouch + .09 * air, armL: 2.8 - 1.4 * crouch, armR: 2.8 - 1.4 * crouch, foreL: .2, foreR: .2, legL: .35 * air, legR: -.35 * air, fx: air > .85 ? 'bintang' : null, fxT: t }; },   // squat first, then stretch in the air, then land
+  lompatKaget: (t) => { const u = Math.min(1, t * 3.4), air = Math.sin(Math.PI * u), land = t > .3 ? Math.exp(-6 * (t - .3)) * Math.sin(28 * (t - .3)) : 0; return { hop: 95 * air, lean: -.14 * (1 - u * .5), shake: 30 + (t < .08 ? 5 * sn(t * 90) : 0), squash: 1 + .08 * air + .1 * land, armL: 2.4, armR: 2.4, foreL: -.4, foreR: -.4, legL: .3 * air, legR: -.2 * air, fx: 'seru', fxT: t }; },   // flinch up, hang, land with a wobble
+  terpeleset: (t) => { const u = Math.min(1, t * 2.2), w = t * 16; return { lean: .55 * u, shake: -195 * E01(u * 1.2), hop: 60 * Math.sin(Math.PI * u), armL: 2.6 + .5 * sn(w), armR: 2.4 + .5 * sn(w + 2), foreL: .6 * sn(w + 1), foreR: -.5 * sn(w + 3), legL: -.7, legR: .9, fx: 'bintang', fxT: t }; },   // feet fly out, arms windmill
   menangisTersedu: (t, dir, S) => ({ ...both(262, 336, 358, 336, S), squash: 1 + .03 * sn(t * 16), shake: 3 * sn(t * 16), tear: 1 }),
   tertawaTerbahak: (t, dir, S) => ({ ...both(262, 560, 358, 560, S), lean: -.07 + .03 * sn(t * 14), squash: 1 + .035 * sn(t * 14), hop: 6 * Math.abs(sn(t * 14)) }),
   gemetar: (t) => ({ shake: 8 * sn(t * 45), fx: 'getar', fxT: t }),
@@ -732,11 +776,26 @@ export const POSE = {
   pamerIkan: (t, dir, S) => withRod(S, 405, 380, { beta: .1, len: 0.001, line: 150, fish: true, lineCol: 'rgba(0,0,0,0)' }, { lean: .03, shake: -35 }),
   ikanLepas: (t, dir, S) => withRod(S, 395, 500, { beta: .55, len: 250, bend: -.3, line: 170 }, { shake: -55, fx: 'awan', fxT: t, fxSide: -1 }),
   tidurMemancing: (t, dir, S) => withRod(S, 395, 540, { beta: .7, len: 250, line: 70 }, { sit: 'bangku', shake: -55, fx: 'zzz', fxT: t, fxSide: -1 }),
+  // ---- carried things
+  bawaTongkat: (t, dir, S) => withItem(S, 392, 580, 'tongkat', { rot: .06 }, { shake: -30 }),
+  jalanTongkat: (t, dir = 1, S) => { const w = t * 5, b = Math.abs(sn(w)); return { ...withItem(S, 392, 575 + 8 * sn(w), 'tongkat', { rot: .1 + .08 * sn(w) }), walk: w, stride: .6, armL: .12 + .3 * sn(w), foreL: .3, lean: .05 * dir, hop: 5 * b, shake: -30 }; },
+  mencangkul: (t, dir, S) => { const c = (t * 1.2) % 1, up = c < .6 ? E01(c / .6) : 1 - E01((c - .6) / .4); return withItem2(S, 410 - 30 * up, 600 - 350 * up, 'cangkul', { rot: .55 - 1.25 * up }, 372 - 30 * up, 640 - 350 * up, { lean: -.1 * up + .1 * (1 - up), squash: 1 + .04 * up - .05 * (c > .6 ? 1 - E01((c - .6) / .12) : 0), shake: -50 }); },
+  bawaEmber: (t, dir, S) => withItem(S, 392, 610, 'ember', { rot: .05 * sn(t * 3) }, { shake: -30 }),
+  bawaPayung: (t, dir, S) => withItem(S, 404, 500, 'payung', { rot: .5 }, { shake: -30 }),
+  senterNyorot: (t, dir, S) => withItem(S, 412, 450, 'senter', { rot: -.28 + .08 * sn(t * 2) }, { look: [1, -.3], shake: -45 }),
+  bacaSurat: (t, dir, S) => withItem(S, 372, 500, 'surat', { rot: .05 }, { ...reach('L', 322, 520, S), look: [0, 1], lean: .04, shake: -20 }),
+  menyapu: (t, dir, S) => { const w = t * 4.5; return withItem2(S, 400 + 34 * sn(w), 590, 'sapu', { rot: .42 + .22 * sn(w) }, 352 + 30 * sn(w), 470, { lean: .05 * sn(w), shake: -40 }); },
+  // ---- funny actions
+  mengendap: (t, dir = 1) => { const w = t * 4; return { walk: w, stride: .35, lean: .1 * dir, squash: .9, armL: .5 + .2 * sn(w), armR: .5 - .2 * sn(w), foreL: 1.2, foreR: 1.2, look: [sn(t * 1.6) > 0 ? 1 : -1, -.2], shake: -30 * dir }; },   // tiptoe, looking left and right
+  joget: (t) => { const w = t * 9, b = Math.abs(sn(w)); return { hop: 22 * b, squash: 1 - .04 * b, lean: .1 * sn(w), shake: 14 * sn(w), armL: 1.4 + 1.2 * sn(w), armR: 1.4 - 1.2 * sn(w), foreL: .6 * sn(w + 1), foreR: -.6 * sn(w + 1), legL: .3 * sn(w), legR: -.3 * sn(w) }; },
+  bersin: (t) => { const c = t % 1.7, u = c < .8 ? E01(c / .8) : 0, j = c >= .8 && c < 1.15 ? Math.sin(Math.PI * (c - .8) / .35) : 0; return { lean: -.16 * u + .3 * j, squash: 1 + .05 * u - .09 * j, armR: 1.5 * u * (1 - j), foreR: -1.9 * u * (1 - j), shake: -30 + 40 * j * sn(c * 80), fx: j > .3 ? 'seru' : null, fxT: t }; },   // slow inhale, then ACHOO
+  tersandung: (t) => { const c = (t % 1.4) / 1.4, f = Math.sin(Math.PI * Math.min(1, c * 1.3)); return { lean: .42 * f, shake: -70 * f, armL: .12 + 1.8 * f, armR: .12 + 1.8 * f, foreL: .3 * f, foreR: .3 * f, legL: -.5 * f, legR: .6 * f, hop: 14 * f, fx: f > .8 ? 'seru' : null, fxT: t }; },   // trips forward and catches itself
   jongkok: () => ({ sit: 'jongkok' }),
 };
 // Default face for each pose (merge it before the pose so the pose can override).
 export const POSE_FACE = { lari: 'panik', menunjuk: 'serius', melambai: 'senang', tepuk: 'senang', tutupMulut: 'kaget', garukKepala: 'gugup', berpikirDagu: 'berpikir', lompatGirang: 'semangat', lompatKaget: 'kaget', terpeleset: 'kaget', menangisTersedu: 'menangis', tertawaTerbahak: 'tertawa', gemetar: 'takut', marahMarah: 'marah', bingung: 'penasaran', gugupAwan: 'gugup', jatuhCinta: 'senang', tidurBerdiri: 'tidur', menunduk: 'lembut', intip: 'penasaran', duduk: 'netral', dudukLantai: 'senang', jongkok: 'penasaran', jalan: 'netral', berdiri: 'netral', memancing: 'santai', mancingDuduk: 'santai', melempar: 'semangat', ikanMakan: 'fokus', tarikIkan: 'fokus', pamerIkan: 'bangga', ikanLepas: 'kecewa', tidurMemancing: 'tidur' };
 // One call gives everything for drawPerson: A.drawPerson(ctx, spec, A.pose('lari', t, spec, 1))
+Object.assign(POSE_FACE, { bawaTongkat: 'netral', jalanTongkat: 'netral', mencangkul: 'serius', bawaEmber: 'netral', bawaPayung: 'senang', senterNyorot: 'misterius', bacaSurat: 'penasaran', menyapu: 'netral', mengendap: 'misterius', joget: 'tertawa', bersin: 'kaget', tersandung: 'panik' });
 export function pose(name, t = 0, spec = CAST.embul, dir = 1, face = null) { return { ...(EXPR[face || POSE_FACE[name]] || {}), ...POSE[name](t, dir, spec) }; }
 
 // Two-person poses on a 1000x960 canvas: kind = 'peluk' (hug), 'bisik' (A whispers to B), 'gandeng' (holding hands). B is on the right.
@@ -751,7 +810,7 @@ export function drawPair(x, SA, SB, kind, o = {}) {
   else if (kind === 'bisik') { gap = 300; pa = { ...pa, ...reach('R', 310 + 130, 392, SA), lean: .1, look: [1, 0] }; pb = { ...pb, lean: -.08, look: [-1, 0] }; order = 'BA'; }
   else if (kind === 'gandeng') { gap = 340; pa = { ...pa, ...ha(gap / 2, 300) }; pb = { ...pb, ...hb(gap / 2, 300) }; order = 'AB'; }
   drawPerson(A.getContext('2d'), SA, pa); drawPerson(B.getContext('2d'), SB, pb);
-  const put = (c, cxp, s) => x.drawImage(c, cxp - 310 * s, 900 - 900 * s, PW * s, PH * s);   // both stand on the ground line y = 900
+  const put = (c, cxp, s) => x.drawImage(c, cxp - (PADX + 310) * s, 900 - (PADT + 900) * s, PW * s, PH * s);   // both stand on the ground line y = 900
   for (const w of order) w === 'A' ? put(A, 500 - gap / 2, sa) : put(B, 500 + gap / 2, sb);
 }
 

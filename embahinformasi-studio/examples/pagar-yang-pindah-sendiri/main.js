@@ -95,9 +95,9 @@ const talking = (id, t) => { const w = SPEAKER[id]; return !!w && TALKS.some(([a
 // ---------- people ----------
 const HT = { anik: .056, nenek: .066, bapak: .064, ibu: .062, pria: .068, gemuk: .062, pakrt: .066, inah: .063, mimi: .064, dudut: .041, igit: .055, icin: .067, anakL: .05, anakP: .05, balita: .034 };
 function makePerson(id) {
-  const spec = A.CAST[id], h = HT[id], c = cv(A.PW, A.PH), w = h * A.PW / A.PH, ay = 900 / A.PH;
+  const spec = A.CAST[id], h = HT[id], c = cv(A.PW, A.PH), w = h * A.PW / A.PH0, H2 = h * A.PH / A.PH0, ay = (A.PADT + 900) / A.PH;   // the canvas has free room around the 620x960 figure box; same pixel scale as before
   A.drawPerson(c.getContext('2d'), spec, {});
-  const tex = texOf(c), geo = new THREE.PlaneGeometry(w, h); geo.translate(0, ay * h - h / 2, 0);
+  const tex = texOf(c), geo = new THREE.PlaneGeometry(w, H2); geo.translate(0, ay * H2 - H2 / 2, 0);
   const m = mats(tex, '#efe8da');
   const f = new THREE.Mesh(geo, m.front), b = new THREE.Mesh(geo, m.back);
   f.castShadow = true; f.customDepthMaterial = m.depth; f.receiveShadow = true; b.receiveShadow = true;
