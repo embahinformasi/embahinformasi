@@ -24,4 +24,12 @@ Penjaga kebun dan penjaga gunung. Rambut putih gondrong, kumis putih, berkacamat
 **Gerakan lebih hidup dan lucu**
 - `jalan` (siku menekuk, badan naik turun), `lari`, `lompatGirang` (jongkok dulu, melayang, mendarat), `lompatKaget` (terkejut, melayang, mendarat bergoyang), `terpeleset` (kaki melayang, tangan berputar).
 - Pose baru: `mengendap` (jinjit sambil celingukan), `joget`, `bersin` (menarik napas lalu ACHOO), `tersandung`.
-- Total sekarang 45 pose; lihat `assets/sheet_madas_pose.jpg`.
+- Total sekarang 52 pose; lihat `assets/sheet_madas_pose.jpg` (pose jatuh digambar di keadaan akhirnya).
+
+**Jatuh dan rebah (parameter `lie`)**
+- `lie` (0 sampai 1) membuat seluruh figur kertas miring dan rebah di tanah; `lieDir` +1 kepala ke kanan, -1 kepala ke kiri. Dipakai di tahap akhir gambar, jadi kanvas tidak perlu lebih lebar.
+- `ambruk`: goyah, tumbang, rebah telentang, memantul sekali, melihat bintang. Berjalan sekitar 1 detik; tambahkan `dir` -1 untuk rebah ke kiri.
+- `terpelesetJatuh`: terpeleset kulit pisang; kaki melayang, badan terbalik datar, jatuh keras.
+- `pingsan`: pelan-pelan oleng lalu merosot ke tanah (dengan `zzz`).
+- `jatuhTerduduk`: jatuh duduk di lantai dan memantul sedikit.
+- `larikPanik` (lari dengan dua tangan di udara), `menguap` (merenggang lalu menguap), `mundurKaget` (tersentak ke belakang).

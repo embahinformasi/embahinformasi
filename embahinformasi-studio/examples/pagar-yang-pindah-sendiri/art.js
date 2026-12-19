@@ -162,7 +162,7 @@ export function drawPerson(x, spec, p = {}) {
     return;
   }
   const S = spec, { tear = 0, walk = 0, stride = 0, armL = .12, armR = .12, foreL = .15, foreR = .15, mouth = 'smile', eyes = 'open', brow = 'flat', look = [0, 0], blink = 0, lean = 0, sweat = 0, puff = 0, hold = null, holdL = null } = p;
-  const { squash = 1, hop = 0, shake = 0, legL = null, legR = null, fx = null, fxT = 0, fxSide = 1 } = p;
+  const { squash = 1, hop = 0, shake = 0, legL = null, legR = null, fx = null, fxT = 0, fxSide = 1, lie = 0, lieDir = 1 } = p;
   x.clearRect(0, 0, PW, PH);
   const W = cv(PW, PH), a = W.getContext('2d'), fat = S.fat ?? 1;
   a.translate(PADX, PADT);   // free room around the figure
@@ -363,7 +363,13 @@ export function drawPerson(x, spec, p = {}) {
   if (sweat > 0) { const sy = hy - 40 + sweat * 80; a.beginPath(); a.moveTo(cx + 150, sy - 34); a.quadraticCurveTo(cx + 182, sy + 6, cx + 150, sy + 12); a.quadraticCurveTo(cx + 118, sy + 6, cx + 150, sy - 34); sh(a, '#bfe8ff', 5); }
   a.restore();
   if (fx) drawFx(a, fx, 310, 300, fxT, fxSide, S.kid ? 158 : 150);
-  x.drawImage(finishCut(W, 16, { grainA: .7 }), 0, 0);
+  // lie = 0..1: the whole paper figure tips over about its middle and lies on the ground (lieDir +1 = head to the right, -1 = head to the left)
+  const done = (img) => {
+    if (!(lie > 0)) { x.drawImage(img, 0, 0, PW, PH); return; }
+    const th = lieDir * (Math.PI / 2) * lie, sc = 1 - .27 * lie, py = 900 - 250 * lie, dy = 900 - 100 * lie;
+    x.save(); x.translate(PADX + 310, PADT + dy); x.rotate(th); x.scale(sc, sc); x.translate(-(PADX + 310), -(PADT + py)); x.drawImage(img, 0, 0, PW, PH); x.restore();
+  };
+  done(finishCut(W, 16, { grainA: .7 }));
 }
 
 export function handPos(spec, p = {}, side = 'R') {   // hand center in canvas pixels of the padded canvas (PW x PH), after lean / shake / hop / squash
@@ -733,12 +739,26 @@ export const POSE = {
   joget: (t) => { const w = t * 9, b = Math.abs(sn(w)); return { hop: 22 * b, squash: 1 - .04 * b, lean: .1 * sn(w), shake: 14 * sn(w), armL: 1.4 + 1.2 * sn(w), armR: 1.4 - 1.2 * sn(w), foreL: .6 * sn(w + 1), foreR: -.6 * sn(w + 1), legL: .3 * sn(w), legR: -.3 * sn(w) }; },
   bersin: (t) => { const c = t % 1.7, u = c < .8 ? E01(c / .8) : 0, j = c >= .8 && c < 1.15 ? Math.sin(Math.PI * (c - .8) / .35) : 0; return { lean: -.16 * u + .3 * j, squash: 1 + .05 * u - .09 * j, armR: 1.5 * u * (1 - j), foreR: -1.9 * u * (1 - j), shake: -30 + 40 * j * sn(c * 80), fx: j > .3 ? 'seru' : null, fxT: t }; },   // slow inhale, then ACHOO
   tersandung: (t) => { const c = (t % 1.4) / 1.4, f = Math.sin(Math.PI * Math.min(1, c * 1.3)); return { lean: .42 * f, shake: -70 * f, armL: .12 + 1.8 * f, armR: .12 + 1.8 * f, foreL: .3 * f, foreR: .3 * f, legL: -.5 * f, legR: .6 * f, hop: 14 * f, fx: f > .8 ? 'seru' : null, fxT: t }; },   // trips forward and catches itself
+  // ---- falls and other funny, true-to-life moments
+  ambruk: (t, dir = 1) => { const u = E01((t - .3) / .32), hit = t - .62, w = t < .62 ? 1 : Math.exp(-12 * hit), bounce = hit > 0 ? Math.exp(-7 * hit) * Math.abs(sn(16 * hit)) * .09 : 0, a = sn(t * 20), b = sn(t * 20 + 2);
+    return { lie: Math.max(0, Math.min(1, u * u) - bounce), lieDir: dir, lean: t < .3 ? .09 * sn(t * 24) * (t / .3) : 0, armL: w * (1.9 + .8 * a) + (1 - w) * .5, armR: w * (1.9 + .8 * b) + (1 - w) * .5, foreL: w * .5 * a, foreR: -w * .5 * b, legL: .25 * u, legR: -.25 * u, fx: t > .62 ? 'bintang' : null, fxT: t }; },   // wobbles, topples, lies flat, bounces once, sees stars
+  terpelesetJatuh: (t, dir = 1) => { const u = Math.min(1, t / .45), hit = t - .45, bounce = hit > 0 ? Math.exp(-8 * hit) * Math.abs(sn(16 * hit)) * .08 : 0, a = sn(t * 24), w = t < .45 ? 1 : Math.exp(-12 * hit);
+    return { lie: Math.max(0, E01(u) ** 1.4 - bounce), lieDir: dir, hop: u < 1 ? 120 * sn(Math.PI * u) : 0, armL: w * (2.5 + .7 * a) + (1 - w) * .5, armR: w * (2.4 - .7 * a) + (1 - w) * .5, foreL: w * .5 * a, foreR: -w * .5 * a, legL: -.8 * (1 - u * .5), legR: .9 * (1 - u * .5), fx: t > .45 ? 'bintang' : null, fxT: t }; },   // slips on a banana peel: feet fly up, body flips flat, crash
+  pingsan: (t, dir = -1) => { const u = E01((t - .2) / 1.0), wob = t < 1.2 ? .08 * sn(t * 5) * Math.min(1, t / .8) : 0;
+    return { lie: u, lieDir: dir, lean: wob * (1 - u), armL: .12 + .4 * u, armR: .12 + .4 * u, legL: .15 * u, legR: -.15 * u, fx: u > .98 ? 'zzz' : null, fxT: t, fxSide: -dir }; },   // slow faint: sways, then slides to the ground
+  jatuhTerduduk: (t) => { const u = Math.min(1, t / .3), hit = t - .3, k = hit > 0 ? Math.exp(-9 * hit) : 0;
+    return { sit: 'lantai', hop: 90 * (1 - E01(u)), squash: 1 - .1 * k * Math.abs(Math.cos(18 * hit)), armL: 1.3 + .3 * (1 - u), armR: 1.3 + .3 * (1 - u), foreL: .2, foreR: .2, fx: t > .3 ? 'bintang' : null, fxT: t }; },   // plops down on the floor, bounces a little
+  larikPanik: (t, dir = 1) => { const w = t * 16, b = Math.abs(sn(w)); return { walk: w, stride: 1.5, armL: 2.5 + .6 * sn(w), armR: 2.5 - .6 * sn(w), foreL: .5 * sn(w + 1), foreR: -.5 * sn(w + 1), lean: .18 * dir, shake: -100 * dir, hop: 24 * b, sweat: .5, fx: 'garis', fxSide: dir }; },   // runs with both hands in the air
+  menguap: (t) => { const c = (t % 2.4) / 2.4, o = sn(Math.PI * Math.min(1, c / .8)), big = o > .3;
+    return { armL: .12 + 2.5 * o, armR: .12 + 2.5 * o, foreL: .1, foreR: .1, lean: -.08 * o, squash: 1 + .05 * o, ...(big ? { mouth: 'o', eyes: 'closed' } : {}) }; },   // big stretch and yawn
+  mundurKaget: (t) => { const u = E01(t / .18), k = t > .18 ? Math.exp(-6 * (t - .18)) * sn(26 * (t - .18)) : 0;
+    return { lean: -.28 * u + .05 * k, shake: 50 * u, hop: 18 * sn(Math.PI * Math.min(1, t / .25)), armL: .12 + 1.6 * u, armR: .12 + 1.6 * u, foreL: -.5 * u, foreR: -.5 * u, legL: .2 * u, legR: -.15 * u, fx: 'seru', fxT: t }; },   // jerks backwards in fright
   jongkok: () => ({ sit: 'jongkok' }),
 };
 // Default face for each pose (merge it before the pose so the pose can override).
 export const POSE_FACE = { lari: 'panik', menunjuk: 'serius', melambai: 'senang', tepuk: 'senang', tutupMulut: 'kaget', garukKepala: 'gugup', berpikirDagu: 'berpikir', lompatGirang: 'semangat', lompatKaget: 'kaget', terpeleset: 'kaget', menangisTersedu: 'menangis', tertawaTerbahak: 'tertawa', gemetar: 'takut', marahMarah: 'marah', bingung: 'penasaran', gugupAwan: 'gugup', jatuhCinta: 'senang', tidurBerdiri: 'tidur', menunduk: 'lembut', intip: 'penasaran', duduk: 'netral', dudukLantai: 'senang', jongkok: 'penasaran', jalan: 'netral', berdiri: 'netral', memancing: 'santai', mancingDuduk: 'santai', melempar: 'semangat', ikanMakan: 'fokus', tarikIkan: 'fokus', pamerIkan: 'bangga', ikanLepas: 'kecewa', tidurMemancing: 'tidur' };
 // One call gives everything for drawPerson: A.drawPerson(ctx, spec, A.pose('lari', t, spec, 1))
-Object.assign(POSE_FACE, { bawaTongkat: 'netral', jalanTongkat: 'netral', mencangkul: 'serius', bawaEmber: 'netral', bawaPayung: 'senang', senterNyorot: 'misterius', bacaSurat: 'penasaran', menyapu: 'netral', mengendap: 'misterius', joget: 'tertawa', bersin: 'kaget', tersandung: 'panik' });
+Object.assign(POSE_FACE, { ambruk: 'kaget', terpelesetJatuh: 'panik', pingsan: 'tidur', jatuhTerduduk: 'kaget', larikPanik: 'panik', menguap: 'santai', mundurKaget: 'kaget', bawaTongkat: 'netral', jalanTongkat: 'netral', mencangkul: 'serius', bawaEmber: 'netral', bawaPayung: 'senang', senterNyorot: 'misterius', bacaSurat: 'penasaran', menyapu: 'netral', mengendap: 'misterius', joget: 'tertawa', bersin: 'kaget', tersandung: 'panik' });
 export function pose(name, t = 0, spec = CAST.embul, dir = 1, face = null) { return { ...(EXPR[face || POSE_FACE[name]] || {}), ...POSE[name](t, dir, spec) }; }
 
 // Two-person poses on a 1000x960 canvas: kind = 'peluk' (hug), 'bisik' (A whispers to B), 'gandeng' (holding hands). B is on the right.
